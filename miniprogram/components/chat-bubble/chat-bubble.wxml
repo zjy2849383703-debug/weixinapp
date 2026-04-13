@@ -1,0 +1,5 @@
+<view class="bubble-row bubble-row--{{role}}">
+  <view class="bubble bubble--{{role}} {{bubbleClass}}">
+    <text class="bubble__text" user-select="{{true}}">{{content}}</text>
+  </view>
+</view>

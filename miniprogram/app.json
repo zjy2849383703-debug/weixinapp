@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/gallery/gallery",
+    "pages/beasts/beasts",
+    "pages/shop/shop",
+    "pages/chat/chat",
+    "pages/shop/detail"
+  ],
+  "window": {
+    "backgroundColor": "#f7f2e8",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ebe4d4",
+    "navigationBarTitleText": "不周山下",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#3d6b5f",
+    "backgroundColor": "#f7f2e8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "展品",
+        "iconPath": "images/tab/gallery.png",
+        "selectedIconPath": "images/tab/gallery-active.png"
+      },
+      {
+        "pagePath": "pages/beasts/beasts",
+        "text": "神兽",
+        "iconPath": "images/tab/beasts.png",
+        "selectedIconPath": "images/tab/beasts-active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "好物",
+        "iconPath": "images/tab/shop.png",
+        "selectedIconPath": "images/tab/shop-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

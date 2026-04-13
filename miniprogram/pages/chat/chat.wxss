@@ -1,0 +1,120 @@
+@import "../../styles/theme.wxss";
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+  /* 为固定底栏留出空间，避免 scroll-view 盖住输入区 */
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+.chat-meta {
+  padding: 16rpx 28rpx 8rpx;
+  flex-shrink: 0;
+}
+
+.chat-meta__row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.chat-beast-frame {
+  flex-shrink: 0;
+  padding: 4rpx;
+  border-radius: 50%;
+}
+
+.chat-beast-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(198, 166, 100, 0.35);
+}
+
+.chat-beast-avatar__glyph {
+  color: #f7f2e8;
+  font-size: 32rpx;
+  font-family: "Songti SC", "SimSun", serif;
+}
+
+.chat-meta__line {
+  flex: 1;
+  font-size: 24rpx;
+  color: #2f4a6f;
+  min-width: 0;
+}
+
+.chat-scroll {
+  flex: 1;
+  /* 关键：在 flex 列布局里让 scroll-view 获得可计算高度，否则会铺满视口挡住底部输入 */
+  height: 0;
+  min-height: 0;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.chat-scroll__inner {
+  padding-bottom: 24rpx;
+}
+
+.chat-scroll__tail {
+  height: 24rpx;
+}
+
+.chat-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16rpx 20rpx 20rpx;
+  gap: 16rpx;
+  background: rgba(247, 242, 232, 0.98);
+  border-top: 2rpx solid rgba(47, 74, 111, 0.12);
+  box-sizing: border-box;
+}
+
+.safe-bottom {
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.chat-footer__input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 24rpx;
+  border-radius: 36rpx;
+  background: #fdfaf3;
+  border: 2rpx solid rgba(61, 107, 95, 0.25);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.chat-footer__btn {
+  width: 140rpx !important;
+  height: 72rpx !important;
+  line-height: 72rpx !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #3d6b5f, #2f4a6f);
+  color: #f7f2e8;
+  border: none;
+}
+
+.chat-footer__btn::after {
+  border: none;
+}
+
+.chat-footer__btn--hover {
+  opacity: 0.9;
+}

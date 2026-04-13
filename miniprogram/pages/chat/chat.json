@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "相伴",
+  "usingComponents": {
+    "chat-bubble": "/components/chat-bubble/chat-bubble"
+  }
+}

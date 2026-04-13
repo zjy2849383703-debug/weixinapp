@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "神兽相伴",
+  "usingComponents": {
+    "beast-card": "/components/beast-card/beast-card"
+  }
+}

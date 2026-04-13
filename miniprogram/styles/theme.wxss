@@ -1,0 +1,52 @@
+/* 国风设计令牌 — 以类名形式使用 */
+page {
+  --color-paper: #f7f2e8;
+  --color-ink: #2b2b2b;
+  --color-cinnabar: #c45c48;
+  --color-green: #3d6b5f;
+  --color-indigo: #2f4a6f;
+  --color-gold: #c6a664;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 28rpx;
+}
+
+.bg-paper {
+  background-color: #f7f2e8;
+}
+
+.text-ink {
+  color: #2b2b2b;
+}
+
+.text-cinnabar {
+  color: #c45c48;
+}
+
+.text-green {
+  color: #3d6b5f;
+}
+
+.text-indigo {
+  color: #2f4a6f;
+}
+
+.text-gold {
+  color: #c6a664;
+}
+
+.font-title {
+  font-family: "Songti SC", "SimSun", "STSong", serif;
+}
+
+.card-guofeng {
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(47, 74, 111, 0.35);
+  box-shadow: 0 8rpx 24rpx rgba(43, 43, 43, 0.08);
+  background: linear-gradient(165deg, #fdfaf3 0%, #f0e8d8 100%);
+}
+
+.page-gradient {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ebe4d4 0%, #f7f2e8 35%, #f7f2e8 100%);
+}

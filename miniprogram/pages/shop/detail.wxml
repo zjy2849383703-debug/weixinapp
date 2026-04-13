@@ -1,0 +1,31 @@
+<view class="detail-page page-gradient" wx:if="{{product}}">
+  <swiper
+    wx:if="{{swiperImages.length}}"
+    class="detail-swiper"
+    indicator-dots="{{swiperImages.length > 1}}"
+    circular="{{swiperImages.length > 1}}"
+    bindtap="onPreviewDetail"
+  >
+    <block wx:for="{{swiperImages}}" wx:for-index="si" wx:key="si">
+      <swiper-item>
+        <image class="detail-swiper__img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </block>
+  </swiper>
+  <view wx:else class="detail-swiper detail-swiper--empty">
+    <text>暂无图片，请在 products.js 中配置 cover / detailImages</text>
+  </view>
+
+  <view class="detail-block card-guofeng">
+    <text class="detail-name font-title">{{product.name}}</text>
+    <text class="detail-price">{{product.price}}</text>
+    <text class="detail-summary">{{product.summary}}</text>
+  </view>
+
+  <view class="detail-block card-guofeng">
+    <text class="detail-section-title font-title">详情说明</text>
+    <block wx:for="{{product.detailParagraphs}}" wx:key="*this">
+      <text class="detail-p">{{item}}</text>
+    </block>
+  </view>
+</view>

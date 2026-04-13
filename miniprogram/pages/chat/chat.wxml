@@ -1,0 +1,68 @@
+<view class="chat-page page-gradient">
+  <view class="chat-meta" wx:if="{{beast}}">
+    <view class="chat-meta__row">
+      <view class="chat-beast-frame">
+        <view
+          class="chat-beast-avatar"
+          style="background-color: {{beast.themeTint}};"
+        >
+          <text class="chat-beast-avatar__glyph">{{beast.glyph}}</text>
+        </view>
+      </view>
+      <text class="chat-meta__line">{{metaLine}}</text>
+    </view>
+  </view>
+  <scroll-view
+    id="chat-scroll"
+    class="chat-scroll"
+    scroll-y
+    scroll-into-view="{{scrollInto}}"
+    scroll-with-animation="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="chat-scroll__inner">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view id="anchor-{{item.id}}">
+          <block wx:if="{{item.role === 'user'}}">
+            <chat-bubble
+              role="user"
+              content="{{item.content}}"
+              bubble-class=""
+            />
+          </block>
+          <block wx:else>
+            <chat-bubble
+              role="assistant"
+              content="{{item.content}}"
+              bubble-class=""
+            />
+          </block>
+        </view>
+      </block>
+      <view class="chat-scroll__tail"></view>
+    </view>
+  </scroll-view>
+  <view class="chat-footer safe-bottom">
+    <input
+      class="chat-footer__input"
+      type="text"
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+      placeholder="与不周山下的祂轻言一句…"
+      maxlength="500"
+      adjust-position="{{true}}"
+      cursor-spacing="24"
+      disabled="{{sending}}"
+    />
+    <button
+      class="chat-footer__btn"
+      bindtap="onSend"
+      disabled="{{sending}}"
+      hover-class="chat-footer__btn--hover"
+    >
+      {{sending ? "凝思" : "发送"}}
+    </button>
+  </view>
+</view>

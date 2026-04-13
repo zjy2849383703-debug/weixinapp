@@ -1,0 +1,19 @@
+<view
+  class="beast-card card-guofeng"
+  bindtap="onTap"
+  hover-class="beast-card--hover"
+  hover-stay-time="80"
+  style="border-left: 10rpx solid {{beast.themeTint}};"
+>
+  <view
+    class="beast-card__avatar"
+    style="background-color: {{beast.themeTint}};"
+  >
+    <text class="beast-card__glyph">{{beast.glyph}}</text>
+  </view>
+  <view class="beast-card__body">
+    <text class="beast-card__name font-title">{{beast.displayName}}</text>
+    <text class="beast-card__sub">{{beast.subtitle}}</text>
+    <text class="beast-card__hint">轻点进入对话</text>
+  </view>
+</view>

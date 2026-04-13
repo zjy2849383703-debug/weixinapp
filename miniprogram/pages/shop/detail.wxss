@@ -1,0 +1,70 @@
+@import "../../styles/theme.wxss";
+
+.detail-page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+}
+
+.detail-swiper {
+  width: 100%;
+  height: 420rpx;
+  background: #e8e0d4;
+}
+
+.detail-swiper--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.detail-swiper__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.detail-block {
+  margin: 24rpx;
+  padding: 28rpx;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  color: #2b2b2b;
+  display: block;
+}
+
+.detail-price {
+  font-size: 32rpx;
+  color: #c45c48;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.detail-summary {
+  font-size: 28rpx;
+  color: #444;
+  line-height: 1.55;
+  margin-top: 20rpx;
+  display: block;
+}
+
+.detail-section-title {
+  font-size: 30rpx;
+  color: #2f4a6f;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.detail-p {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.65;
+  display: block;
+  margin-bottom: 16rpx;
+}

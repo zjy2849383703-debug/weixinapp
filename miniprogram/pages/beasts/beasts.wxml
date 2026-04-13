@@ -1,0 +1,16 @@
+<view class="page page-gradient">
+  <view class="header">
+    <text class="header__title font-title">神兽相伴</text>
+    <text class="header__sub">择兽而语 · 与山海经中的祂对话</text>
+  </view>
+  <scroll-view
+    class="beasts-scroll"
+    scroll-y
+    show-scrollbar="{{false}}"
+  >
+    <block wx:for="{{list}}" wx:key="beastKey">
+      <beast-card beast="{{item.beast}}" bind:select="onSelect" />
+    </block>
+    <view class="footer-space"></view>
+  </scroll-view>
+</view>

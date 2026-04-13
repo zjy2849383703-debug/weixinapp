@@ -1,0 +1,44 @@
+.bubble-row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.bubble-row--user {
+  justify-content: flex-end;
+}
+
+.bubble-row--assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  border: 2rpx solid rgba(47, 74, 111, 0.25);
+}
+
+.bubble--user {
+  background: linear-gradient(135deg, #e8f0ec 0%, #d8e8df 100%);
+  border-color: rgba(61, 107, 95, 0.35);
+}
+
+.bubble--assistant {
+  background: linear-gradient(135deg, #fdfaf3 0%, #f3ead8 100%);
+}
+
+.bubble__text {
+  font-size: 28rpx;
+  color: #2b2b2b;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+/* 解锁：云纹气泡（神兽侧） */
+.bubble--cloud {
+  border-style: double;
+  border-width: 4rpx;
+  border-color: rgba(47, 74, 111, 0.55);
+  box-shadow: 0 0 0 2rpx rgba(198, 166, 100, 0.25) inset;
+}

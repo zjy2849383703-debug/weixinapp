@@ -1,0 +1,35 @@
+<view class="page page-gradient shop-page">
+  <view class="shop-header">
+    <text class="shop-header__title font-title">商品展示</text>
+    <text class="shop-header__sub">在 config/products.js 中维护封面、价格与详情</text>
+  </view>
+  <scroll-view class="shop-scroll" scroll-y show-scrollbar="{{false}}">
+    <block wx:for="{{list}}" wx:key="id">
+      <view
+        class="shop-card card-guofeng"
+        bindtap="onOpenDetail"
+        data-id="{{item.id}}"
+        hover-class="shop-card--hover"
+      >
+        <view class="shop-card__cover-wrap">
+          <image
+            wx:if="{{item.cover}}"
+            class="shop-card__cover"
+            src="{{item.cover}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="shop-card__placeholder">
+            <text>待上传封面</text>
+          </view>
+        </view>
+        <view class="shop-card__body">
+          <text class="shop-card__name font-title">{{item.name}}</text>
+          <text class="shop-card__price">{{item.price}}</text>
+          <text class="shop-card__sum">{{item.summary}}</text>
+          <text class="shop-card__more">查看详情 ›</text>
+        </view>
+      </view>
+    </block>
+    <view class="footer-space"></view>
+  </scroll-view>
+</view>

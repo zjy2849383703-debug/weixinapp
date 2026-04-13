@@ -1,0 +1,9 @@
+{
+  "name": "deepseekChat",
+  "version": "1.0.0",
+  "description": "DeepSeek role chat for Shanhai beasts",
+  "main": "index.js",
+  "dependencies": {
+    "axios": "^1.6.8"
+  }
+}
