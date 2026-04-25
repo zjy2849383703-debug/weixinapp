@@ -1,0 +1,17 @@
+<view class="detail-page">
+  <swiper
+    class="swiper"
+    current="{{current}}"
+    bindchange="onChange"
+    circular="{{false}}"
+  >
+    <swiper-item wx:for="{{comics}}" wx:key="id">
+      <scroll-view class="scroll" scroll-y>
+        <image class="img" src="{{item.src}}" mode="widthFix" show-menu-by-longpress />
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+
+  <view class="counter">第 {{comics[current].no}} / {{comics.length}} 集</view>
+</view>
+

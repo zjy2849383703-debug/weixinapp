@@ -1,5 +1,15 @@
 {
   "pages": [
+    "pages/interactive/interactive",
+    "pages/cards/cards",
+    "pages/market/market",
+    "pages/map/map",
+    "pages/mapPlace/mapPlace",
+    "pages/dailyComic/dailyComic",
+    "pages/dailyComicDetail/dailyComicDetail",
+    "pages/petCards/petCards",
+    "pages/checkin/checkin",
+    "pages/highlight/highlight",
     "pages/gallery/gallery",
     "pages/beasts/beasts",
     "pages/shop/shop",
@@ -14,28 +24,35 @@
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
-    "color": "#666666",
-    "selectedColor": "#3d6b5f",
-    "backgroundColor": "#f7f2e8",
+    "custom": true,
+    "color": "#3d3933",
+    "selectedColor": "#3d3933",
+    "backgroundColor": "#f8f6ec",
     "borderStyle": "black",
     "list": [
       {
-        "pagePath": "pages/gallery/gallery",
-        "text": "展品",
-        "iconPath": "images/tab/gallery.png",
-        "selectedIconPath": "images/tab/gallery-active.png"
+        "pagePath": "pages/interactive/interactive",
+        "text": "宠物",
+        "iconPath": "images/tab/pet.png",
+        "selectedIconPath": "images/tab/pet-active.png"
       },
       {
-        "pagePath": "pages/beasts/beasts",
-        "text": "神兽",
-        "iconPath": "images/tab/beasts.png",
-        "selectedIconPath": "images/tab/beasts-active.png"
+        "pagePath": "pages/cards/cards",
+        "text": "山海",
+        "iconPath": "images/tab/shanhai.png",
+        "selectedIconPath": "images/tab/shanhai-active.png"
       },
       {
-        "pagePath": "pages/shop/shop",
-        "text": "好物",
-        "iconPath": "images/tab/shop.png",
-        "selectedIconPath": "images/tab/shop-active.png"
+        "pagePath": "pages/market/market",
+        "text": "市集",
+        "iconPath": "images/tab/market.png",
+        "selectedIconPath": "images/tab/market-active.png"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图",
+        "iconPath": "images/tab/map.png",
+        "selectedIconPath": "images/tab/map-active.png"
       }
     ]
   },

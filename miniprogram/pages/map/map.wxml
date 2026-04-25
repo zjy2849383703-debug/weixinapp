@@ -1,3 +1,32 @@
 <view class="map-page">
-  <view class="map-placeholder">卡通地图待接入</view>
+  <view class="topbar">
+    <view class="title">山海地图</view>
+    <view class="hint">双指缩放 · 拖拽移动</view>
+  </view>
+
+  <movable-area class="area">
+    <movable-view
+      class="mv"
+      direction="all"
+      inertia
+      out-of-bounds
+      scale
+      scale-min="0.8"
+      scale-max="3"
+      scale-value="{{scale}}"
+      x="{{x}}"
+      y="{{y}}"
+      bindscale="onScale"
+      bindchange="onMove"
+    >
+      <view class="map-canvas">
+        <image class="map-img" src="/images/map/map-main.png" mode="aspectFill" />
+
+        <!-- 透明点击区：覆盖图一中的牌匾文字 -->
+        <view class="tapzone tz-cangbaodong" bindtap="onTapPlace" data-key="cangbaodong"></view>
+        <view class="tapzone tz-faqiguan" bindtap="onTapPlace" data-key="faqiguan"></view>
+        <view class="tapzone tz-shennongge" bindtap="onTapPlace" data-key="shennongge"></view>
+      </view>
+    </movable-view>
+  </movable-area>
 </view>
