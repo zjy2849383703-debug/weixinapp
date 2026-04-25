@@ -26,6 +26,7 @@ Page({
     sending: false,
     scrollInto: "",
     metaLine: "",
+    useKnowledgeBg: false,
   },
 
   onLoad(options) {
@@ -44,6 +45,7 @@ Page({
       beastId,
       beast,
       metaLine: beast.subtitle || "",
+      useKnowledgeBg: beastId === "shanhaidianjisi",
     });
     this.reloadFromStorage();
   },

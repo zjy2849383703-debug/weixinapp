@@ -34,6 +34,30 @@ function sendChat(beastId, messages) {
       return;
     }
     wx.showLoading({ title: "神兽凝思中…", mask: true });
+
+    let settled = false;
+    const doneResolve = (v) => {
+      if (settled) return;
+      settled = true;
+      try {
+        wx.hideLoading();
+      } catch (e) {}
+      resolve(v);
+    };
+    const doneReject = (err) => {
+      if (settled) return;
+      settled = true;
+      try {
+        wx.hideLoading();
+      } catch (e) {}
+      reject(err);
+    };
+
+    // 兜底超时：避免极端情况下 callFunction 既不 success 也不 fail，导致“思考后不回复”
+    const timer = setTimeout(() => {
+      doneReject(new Error(formatChatError("timeout")));
+    }, 65000);
+
     wx.cloud.callFunction({
       name: "deepseekChat",
       data: {
@@ -43,21 +67,30 @@ function sendChat(beastId, messages) {
       /* 小程序 callFunction 与云端执行均以 60s 为常用上限，与云函数 config 保持一致 */
       timeout: 60000,
       success: (res) => {
-        wx.hideLoading();
+        clearTimeout(timer);
         const r = res.result;
         if (r && r.ok && r.reply) {
-          resolve(String(r.reply));
+          doneResolve(String(r.reply));
         } else {
-          reject(new Error(formatChatError((r && r.err) || "对话失败")));
+          console.error("deepseekChat bad result", r);
+          doneReject(new Error(formatChatError((r && r.err) || "对话失败")));
         }
       },
       fail: (err) => {
-        wx.hideLoading();
+        clearTimeout(timer);
         const raw =
           (err && err.errMsg) ||
           (err && err.message) ||
           "网络异常，请稍后重试";
-        reject(new Error(formatChatError(raw)));
+        console.error("deepseekChat callFunction fail", err);
+        doneReject(new Error(formatChatError(raw)));
+      },
+      complete: (res) => {
+        // 极端情况下 success/fail 不触发，这里兜底保证 loading 不会无限转
+        clearTimeout(timer);
+        if (settled) return;
+        console.error("deepseekChat callFunction complete without settle", res);
+        doneReject(new Error("云函数无响应，请检查是否已上传部署 deepseekChat、以及云环境是否正确"));
       },
     });
   });

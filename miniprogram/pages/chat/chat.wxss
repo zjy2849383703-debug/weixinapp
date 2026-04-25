@@ -9,9 +9,35 @@
   padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
 }
 
+.chat-knowledge-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chat-page--knowledge {
+  /* 避免使用 wxss background 引用本地图片（开发者工具会拦截） */
+  background: #0f0f0f;
+}
+
+.chat-page--knowledge .chat-meta__line {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.35);
+}
+
+.chat-page--knowledge .chat-meta {
+  padding-top: 28rpx;
+}
+
 .chat-meta {
   padding: 16rpx 28rpx 8rpx;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .chat-meta__row {
@@ -57,6 +83,8 @@
   min-height: 0;
   padding: 0 20rpx;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
 .chat-scroll__inner {
@@ -72,7 +100,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 100;
+  /* 提高层级，避免被自定义 tabbar（z-index:999）或其它固定层遮挡导致无法点击 */
+  z-index: 2000;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -81,6 +110,17 @@
   background: rgba(247, 242, 232, 0.98);
   border-top: 2rpx solid rgba(47, 74, 111, 0.12);
   box-sizing: border-box;
+}
+
+.chat-page--knowledge .chat-footer {
+  background: rgba(20, 20, 20, 0.65);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10rpx);
+}
+
+.chat-page--knowledge .chat-footer__input {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .safe-bottom {
