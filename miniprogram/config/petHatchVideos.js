@@ -1,9 +1,9 @@
 const PET_HATCH_VIDEOS = {
-  // 推荐使用 cloud:// 文件 ID，前端会通过 wx.cloud.getTempFileURL 动态换取临时可访问链接
-  // 请到云开发控制台 > 存储，上传后复制“文件 ID”填到这里
-  blue: "cloud://cloud1-1gnittbkf749828e.636c-cloud1-1gnittbkf749828e-1421467947/egg-blue.mp4",
-  yellow: "cloud://cloud1-1gnittbkf749828e.636c-cloud1-1gnittbkf749828e-1421467947/egg-yellow.mp4",
-  green: "cloud://cloud1-1gnittbkf749828e.636c-cloud1-1gnittbkf749828e-1421467947/egg-green.mp4",
+  // 使用可直接访问的 https 视频地址（推荐“永久链接/公开读链接”）
+  // 注意：如果你复制的是带 sign 的临时链接，可能会过期导致 403
+  blue: "https://636c-cloud1-1gnittbkf749828e-1421467947.tcb.qcloud.la/egg-blue.mp4?sign=c913e959a4dc7da6c9610928a9bf155f&t=1777185278",
+  yellow: "https://636c-cloud1-1gnittbkf749828e-1421467947.tcb.qcloud.la/egg-yellow.mp4?sign=4567c977ee3929f1f9b1ed16e8488420&t=1777185238",
+  green: "https://636c-cloud1-1gnittbkf749828e-1421467947.tcb.qcloud.la/egg-green.mp4?sign=e1dbb2ead9c6502f42c8c5155b42927c&t=1777185263",
 };
 
 function isSupportedVideoSrc(src) {
