@@ -1,0 +1,42 @@
+.daily-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 22rpx;
+  background: linear-gradient(180deg, #f4f5eb 0%, #eef2e3 100%);
+}
+
+.list {
+  height: calc(100vh - 44rpx);
+}
+
+.story-card {
+  margin-bottom: 22rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 22rpx;
+  padding: 16rpx 16rpx 14rpx;
+  border: 2rpx solid #e9e5d7;
+  box-shadow: 0 8rpx 18rpx rgba(47, 43, 39, 0.06);
+}
+
+.cover {
+  width: 100%;
+  height: 420rpx;
+  border-radius: 16rpx;
+  background: #eef3ff;
+  display: block;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 14rpx;
+  min-height: 64rpx;
+}
+
+.title {
+  color: #2f2b27;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
