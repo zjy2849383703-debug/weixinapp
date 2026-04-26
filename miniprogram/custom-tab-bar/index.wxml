@@ -1,0 +1,12 @@
+<view class="custom-tabbar" wx:if="{{!hidden}}">
+  <image class="tabbar-image" src="/images/tab/tabbar-reference.png" mode="aspectFill" />
+  <view class="tabbar-hotspots">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tabbar-hotspot"
+      data-index="{{index}}"
+      bindtap="onSwitchTab"
+    ></view>
+  </view>
+</view>
