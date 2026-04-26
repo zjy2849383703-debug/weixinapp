@@ -1,9 +1,0 @@
-{
-  "name": "getHatchVideoUrl",
-  "version": "1.0.0",
-  "description": "Exchange cloud:// fileID to temp URL for hatch videos",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.4.0"
-  }
-}
