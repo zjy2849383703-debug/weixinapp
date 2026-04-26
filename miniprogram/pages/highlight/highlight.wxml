@@ -1,0 +1,30 @@
+<view class="highlight-page">
+  <view class="hero">
+    <view class="hero-title">高光剧情</view>
+    <view class="hero-sub">上滑浏览，点击卡片播放</view>
+  </view>
+
+  <scroll-view class="feed" scroll-y>
+    <view
+      class="feed-item"
+      wx:for="{{videos}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapVideo"
+    >
+      <view class="poster">
+        <image
+          class="poster-img"
+          src="{{item.cover || defaultCover}}"
+          mode="aspectFill"
+          lazy-load
+        />
+      </view>
+
+      <view class="info">
+        <view class="title">{{item.title}}</view>
+        <view class="sub">{{item.subtitle}}</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
