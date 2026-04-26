@@ -1,6 +1,27 @@
 <view class="market-page">
+  <view class="market-title">山海市集</view>
   <view class="search-box">
-    <view class="search-inner">搜索商品</view>
+    <view class="search-inner">
+      <view class="search-icon"></view>
+      <view class="search-placeholder">点击搜索，认识山海世界</view>
+    </view>
+  </view>
+
+  <view class="shortcut-strip">
+    <image
+      class="shortcut-strip-img"
+      src="/images/ui/market-shortcuts.png"
+      mode="widthFix"
+    />
+    <view class="shortcut-strip-hotspots">
+      <view
+        class="shortcut-hotspot"
+        wx:for="{{shortcuts}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onTapShortcut"
+      ></view>
+    </view>
   </view>
 
   <view class="product-grid">

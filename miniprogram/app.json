@@ -11,6 +11,7 @@
     "pages/dailyComic/dailyComic",
     "pages/dailyComicDetail/dailyComicDetail",
     "pages/petCards/petCards",
+    "pages/dailyCheckin/dailyCheckin",
     "pages/checkin/checkin",
     "pages/highlight/highlight",
     "pages/gallery/gallery",

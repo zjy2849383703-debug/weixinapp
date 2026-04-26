@@ -3,6 +3,12 @@ const { getMarketProductsByCategory } = require("../../config/marketProducts");
 Page({
   data: {
     products: [],
+    shortcuts: [
+      { key: "dailyComic", text: "每日动漫" },
+      { key: "highlight", text: "山海剧情" },
+      { key: "dailyCheckin", text: "每日打卡" },
+      { key: "petCards", text: "卡片解锁" },
+    ],
   },
 
   onLoad() {
@@ -34,5 +40,21 @@ Page({
         id
       )}&sold=${soldParam}`,
     });
+  },
+
+  onTapShortcut(e) {
+    const key =
+      e && e.currentTarget && e.currentTarget.dataset
+        ? e.currentTarget.dataset.key
+        : "";
+    const routeMap = {
+      dailyComic: "/pages/dailyComic/dailyComic",
+      highlight: "/pages/highlight/highlight",
+      dailyCheckin: "/pages/dailyCheckin/dailyCheckin",
+      petCards: "/pages/petCardCollection/petCardCollection",
+    };
+    const url = routeMap[key];
+    if (!url) return;
+    wx.navigateTo({ url });
   },
 });
