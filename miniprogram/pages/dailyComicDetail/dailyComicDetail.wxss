@@ -1,0 +1,29 @@
+.detail-page {
+  min-height: 100vh;
+  background: #111;
+}
+
+.story-scroll {
+  height: 100vh;
+  padding: 24rpx 0 80rpx;
+  box-sizing: border-box;
+}
+
+.story-title {
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 700;
+  padding: 0 24rpx 18rpx;
+}
+
+.panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.panel-img {
+  width: 100%;
+  display: block;
+}
+

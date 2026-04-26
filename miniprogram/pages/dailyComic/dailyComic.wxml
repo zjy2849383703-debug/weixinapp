@@ -1,0 +1,16 @@
+<view class="daily-page">
+  <scroll-view class="list" scroll-y>
+    <view
+      wx:for="{{stories}}"
+      wx:key="id"
+      class="story-card"
+      data-id="{{item.id}}"
+      bindtap="onTapStory"
+    >
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <view class="meta">
+        <view class="title">{{item.title}}</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
