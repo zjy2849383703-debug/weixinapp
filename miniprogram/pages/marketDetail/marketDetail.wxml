@@ -33,3 +33,8 @@
   </view>
 </view>
 
+<view class="detail-empty" wx:else>
+  <view class="detail-empty-title">暂无商品详情</view>
+  <view class="detail-empty-sub">请返回列表选择商品</view>
+</view>
+

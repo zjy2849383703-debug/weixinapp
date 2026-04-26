@@ -24,7 +24,12 @@
     </view>
   </view>
 
-  <view class="product-grid">
+  <view class="empty" wx:if="{{!products.length}}">
+    <view class="empty-title">暂无商品</view>
+    <view class="empty-sub">稍后上新，敬请期待</view>
+  </view>
+
+  <view class="product-grid" wx:else>
     <view
       wx:for="{{products}}"
       wx:key="id"

@@ -94,6 +94,27 @@
   gap: 12rpx;
 }
 
+.empty {
+  margin-top: 18rpx;
+  background: #fff;
+  border-radius: 14rpx;
+  border: 2rpx solid #f0f0f0;
+  padding: 36rpx 22rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #2f2b27;
+}
+
+.empty-sub {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #8a857c;
+}
+
 .product-card {
   background: #fff;
   border-radius: 12rpx;
