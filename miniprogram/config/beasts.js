@@ -35,6 +35,13 @@ const BEAST_LIST = [
     themeTint: "#1a4d3e",
     glyph: "柳",
   },
+  {
+    id: "shanhaidianjisi",
+    displayName: "山海典籍司",
+    subtitle: "熟读山海经全本 · 可考据可科普",
+    themeTint: "#4a6781",
+    glyph: "典",
+  },
 ];
 
 function getBeastById(id) {

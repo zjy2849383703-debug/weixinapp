@@ -1,0 +1,38 @@
+.checkin-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx;
+  background: #f4f5eb;
+}
+
+.panel {
+  background: #fff;
+  border: 2rpx solid #ece8dc;
+  border-radius: 18rpx;
+  padding: 26rpx;
+}
+
+.title {
+  color: #2f2b27;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.meta {
+  margin-top: 12rpx;
+  color: #66635c;
+  font-size: 28rpx;
+}
+
+.check-btn {
+  margin-top: 28rpx;
+  border-radius: 40rpx;
+  background: #f2b747;
+  color: #fff;
+  font-size: 30rpx;
+}
+
+.check-btn[disabled] {
+  background: #d8d3c8;
+  color: #7d786f;
+}

@@ -1,0 +1,32 @@
+<view class="place-page">
+  <view class="topbar">
+    <view class="back" bindtap="onBack">返回</view>
+    <view class="title">{{title}}</view>
+    <view class="hint">双指缩放 · 拖拽移动</view>
+  </view>
+
+  <movable-area class="area">
+    <movable-view
+      class="mv"
+      direction="all"
+      inertia
+      out-of-bounds
+      scale
+      scale-min="0.8"
+      scale-max="4"
+      scale-value="{{scale}}"
+      x="{{x}}"
+      y="{{y}}"
+      bindscale="onScale"
+      bindchange="onMove"
+    >
+      <image class="img" src="{{imgSrc}}" mode="aspectFill" />
+    </movable-view>
+  </movable-area>
+
+  <view class="intro-panel" wx:if="{{intro.length}}">
+    <view class="intro-title">{{introTitle}}</view>
+    <view class="intro-text" wx:for="{{intro}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>
+

@@ -1,0 +1,10 @@
+<view class="checkin-page">
+  <view class="panel">
+    <view class="title">每日打卡</view>
+    <view class="meta">累计打卡：{{totalDays}} 天</view>
+    <view class="meta">最近打卡：{{lastDate}}</view>
+    <button class="check-btn" bindtap="onCheckIn" disabled="{{todayChecked}}">
+      {{todayChecked ? "今日已打卡" : "立即打卡"}}
+    </button>
+  </view>
+</view>

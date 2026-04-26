@@ -1,0 +1,81 @@
+.map-page {
+  min-height: 100vh;
+  background: #f4f5eb;
+  overflow: hidden;
+}
+
+.topbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 10;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+  background: rgba(247, 242, 232, 0.9);
+  border-bottom: 2rpx solid rgba(47, 74, 111, 0.12);
+  backdrop-filter: blur(10rpx);
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2f2b27;
+}
+
+.hint {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #66635c;
+}
+
+.area {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.mv {
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-img {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.tapzone {
+  position: absolute;
+  background: rgba(255, 255, 255, 0);
+}
+
+/* 牌匾文字点击区（扩大范围并贴合牌匾中心） */
+.tz-cangbaodong {
+  left: 44%;
+  top: 14%;
+  width: 19%;
+  height: 26%;
+}
+
+.tz-shennongge {
+  left: 73%;
+  top: 43%;
+  width: 18%;
+  height: 25%;
+}
+
+.tz-faqiguan {
+  left: 43%;
+  top: 59%;
+  width: 17%;
+  height: 25%;
+}
+

@@ -1,0 +1,24 @@
+<view class="interactive-page">
+  <view class="interactive-stage {{shakeScene ? 'scene-shake' : ''}}">
+    <image
+      class="screen-bg"
+      src="/images/ui/interactive-home-bg.png"
+      mode="aspectFill"
+    />
+
+    <view class="character-hotspot" bindtap="onTapCharacter"></view>
+
+    <button class="chat-btn" bindtap="onTapChat">交流</button>
+  </view>
+
+  <view wx:if="{{showDialog}}" class="dialog-mask" catchtap="onCloseDialog">
+    <view class="dialog-panel" catchtap="onPanelTap">
+      <view class="dialog-name">{{currentRoleName}}</view>
+      <view class="dialog-text">{{dialogText}}</view>
+      <view class="dialog-actions">
+        <button class="dialog-switch" bindtap="onSwitchRole">切换角色</button>
+        <button class="dialog-close" bindtap="onCloseDialog">知道啦</button>
+      </view>
+    </view>
+  </view>
+</view>

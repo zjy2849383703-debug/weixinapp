@@ -1,0 +1,37 @@
+<view class="market-page">
+  <view class="search-box">点击搜索，认识山海世界</view>
+
+  <view class="feature-row">
+    <view
+      wx:for="{{features}}"
+      wx:key="key"
+      class="feature-item"
+      data-key="{{item.key}}"
+      bindtap="onTapFeature"
+    >
+      <view class="feature-icon">
+        <text class="feature-icon-text">{{item.iconText}}</text>
+      </view>
+      <view class="feature-text">{{item.text}}</view>
+    </view>
+  </view>
+
+  <view class="member-card">
+    <view class="member-title">会员年认证</view>
+    <view class="member-banner">
+      <view class="member-copy">
+        <view class="member-subtitle">会员专享200元减30</view>
+      </view>
+      <view class="member-mascot-wrap">
+        <image class="member-mascot" src="/images/pet-cards/dayi.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <view class="product-grid">
+    <view wx:for="{{products}}" wx:key="id" class="product-card">
+      <view class="product-image">商品图占位</view>
+      <view class="product-name">{{item.name}}</view>
+    </view>
+  </view>
+</view>

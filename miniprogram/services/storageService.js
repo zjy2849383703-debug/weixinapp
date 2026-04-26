@@ -108,6 +108,17 @@ function getBeastSave(beastId) {
   return save.beasts[beastId] || emptyBeastSave();
 }
 
+function resetAllChats() {
+  const fresh = getDefaultSave();
+  saveSave(fresh);
+  try {
+    wx.removeStorageSync(LEGACY_KEY);
+  } catch (e) {
+    console.warn("remove legacy save", e);
+  }
+  return fresh;
+}
+
 module.exports = {
   STORAGE_KEY,
   loadSave,
@@ -117,4 +128,5 @@ module.exports = {
   updateBeast,
   getBeastSave,
   trimMessages,
+  resetAllChats,
 };

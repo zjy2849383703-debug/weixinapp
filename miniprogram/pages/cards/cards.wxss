@@ -1,0 +1,55 @@
+.cards-page {
+  min-height: 100vh;
+  padding-bottom: calc(122rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.cards-stage {
+  width: 100%;
+  height: 1617rpx;
+  position: relative;
+}
+
+.cards-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 3;
+  border-radius: 22rpx;
+}
+
+.daily-comic {
+  left: 3%;
+  right: 3%;
+  top: 32.8%;
+  height: 22.6%;
+}
+
+.pet-cards {
+  left: 3%;
+  top: 57.2%;
+  width: 44%;
+  height: 21.4%;
+}
+
+.highlight-story {
+  right: 3%;
+  top: 57.2%;
+  width: 44%;
+  height: 21.4%;
+}
+
+.shanhai-knowledge {
+  left: 3%;
+  right: 3%;
+  top: 80.5%;
+  height: 19.2%;
+}

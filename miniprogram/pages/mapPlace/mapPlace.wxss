@@ -1,0 +1,89 @@
+.place-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+.topbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 10;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10rpx);
+}
+
+.back {
+  display: inline-block;
+  padding: 12rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 26rpx;
+}
+
+.title {
+  margin-top: 12rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.hint {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.area {
+  width: 100vw;
+  height: 100vh;
+}
+
+.mv {
+  width: 100vw;
+  height: 100vh;
+}
+
+.img {
+  width: 100vw;
+  height: 100vh;
+}
+
+.intro-panel {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 28rpx;
+  z-index: 12;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  box-sizing: border-box;
+  background: rgba(245, 233, 206, 0.9);
+  border: 2rpx solid rgba(108, 76, 34, 0.45);
+  box-shadow: 0 10rpx 22rpx rgba(0, 0, 0, 0.18);
+}
+
+.intro-title {
+  margin-bottom: 10rpx;
+  color: #5a3b1c;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  text-shadow: 0 1rpx 0 rgba(255, 248, 231, 0.85);
+  font-family: "KaiTi", "STKaiti", "Songti SC", serif;
+}
+
+.intro-text {
+  margin-top: 8rpx;
+  color: #3f2b1a;
+  font-size: 26rpx;
+  line-height: 1.72;
+  letter-spacing: 1rpx;
+  text-align: justify;
+  font-family: "KaiTi", "STKaiti", "Songti SC", serif;
+}
+
