@@ -1,0 +1,191 @@
+.pet-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.garden-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.garden-stage,
+.hatching-stage,
+.pet-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.pet-stage-full {
+  position: fixed;
+  inset: 0;
+  /* keep under custom tabbar (z-index: 999) */
+  z-index: 500;
+}
+
+.pet-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+.pet-ground-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(122rpx + env(safe-area-inset-bottom));
+  height: 420rpx;
+  /* cover the egg area baked in the background */
+  background: linear-gradient(
+    180deg,
+    rgba(247, 242, 232, 0) 0%,
+    rgba(247, 242, 232, 0.92) 35%,
+    rgba(247, 242, 232, 0.98) 100%
+  );
+  z-index: 1;
+}
+
+.egg-row {
+  position: absolute;
+  left: 50%;
+  bottom: 260rpx;
+  transform: translateX(-50%);
+  width: 560rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.egg-item {
+  position: relative;
+  width: 188rpx;
+  height: 226rpx;
+}
+
+.egg-hit-area {
+  position: absolute;
+  inset: 0;
+  width: 188rpx;
+  height: 226rpx;
+  background: rgba(255, 255, 255, 0);
+}
+
+.hatch-video {
+  width: 100vw;
+  height: 100vh;
+}
+
+.pet-stage {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24rpx calc(24rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.pet-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 34rpx;
+  padding-bottom: 14rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.pet-back {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2rpx solid rgba(61, 57, 51, 0.14);
+  color: #2f2b27;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.pet-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pet-title-name {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #2f2b27;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2rpx solid rgba(61, 57, 51, 0.14);
+}
+
+.pet-title-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(47, 43, 39, 0.8);
+}
+
+.pet-top-right {
+  width: 92rpx;
+}
+
+.pet-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.pet-character {
+  width: 640rpx;
+  height: 820rpx;
+  transform: translateY(20rpx);
+}
+
+.pet-bottom-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(122rpx + env(safe-area-inset-bottom) + 16rpx);
+  z-index: 2;
+  padding: 14rpx 14rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2rpx solid rgba(61, 57, 51, 0.12);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12rpx;
+  align-items: center;
+}
+
+.pet-bottom-btn {
+  padding: 14rpx 0;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #2f2b27;
+  background: #f1ead8;
+  border: 2rpx solid rgba(61, 57, 51, 0.1);
+}
+
+.pet-bottom-btn-ghost {
+  background: #e7f3ff;
+  border-color: rgba(55, 86, 106, 0.18);
+  color: #37566a;
+}
+
+.pet-bottom-btn-primary {
+  background: #3d3933;
+  border-color: rgba(61, 57, 51, 0.22);
+  color: #fff;
+}
+
