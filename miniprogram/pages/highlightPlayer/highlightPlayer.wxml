@@ -1,0 +1,17 @@
+<view class="player-page">
+  <video
+    class="player"
+    src="{{videoUrl}}"
+    autoplay
+    controls
+    object-fit="contain"
+    show-center-play-btn="{{true}}"
+    binderror="onVideoError"
+  />
+
+  <view class="info">
+    <view class="title">{{videoTitle}}</view>
+    <view class="sub">{{videoSubtitle}}</view>
+  </view>
+</view>
+

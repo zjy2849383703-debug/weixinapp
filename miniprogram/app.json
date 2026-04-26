@@ -3,6 +3,7 @@
     "pages/interactive/interactive",
     "pages/cards/cards",
     "pages/petCardCollection/petCardCollection",
+    "pages/highlightPlayer/highlightPlayer",
     "pages/market/market",
     "pages/map/map",
     "pages/mapPlace/mapPlace",
