@@ -48,10 +48,10 @@ Page({
         ? e.currentTarget.dataset.key
         : "";
     const routeMap = {
-      dailyComic: "/pages/dailyComic/dailyComic",
-      highlight: "/pages/highlight/highlight",
+      dailyComic: "/pkgComic/pages/dailyComic/dailyComic",
+      highlight: "/pkgHighlight/pages/highlight/highlight",
       dailyCheckin: "/pages/dailyCheckin/dailyCheckin",
-      petCards: "/pages/petCardCollection/petCardCollection",
+      petCards: "/pkgCards/pages/petCardCollection/petCardCollection",
     };
     const url = routeMap[key];
     if (!url) return;

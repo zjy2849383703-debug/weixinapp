@@ -1,19 +1,19 @@
 Page({
   onTapDailyComic() {
     wx.navigateTo({
-      url: "/pages/dailyComic/dailyComic"
+      url: "/pkgComic/pages/dailyComic/dailyComic"
     });
   },
 
   onTapPetCards() {
     wx.navigateTo({
-      url: "/pages/petCardCollection/petCardCollection",
+      url: "/pkgCards/pages/petCardCollection/petCardCollection",
     });
   },
 
   onTapHighlightStory() {
     wx.navigateTo({
-      url: "/pages/highlight/highlight"
+      url: "/pkgHighlight/pages/highlight/highlight"
     });
   },
 

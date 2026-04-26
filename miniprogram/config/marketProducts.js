@@ -10,8 +10,8 @@ const MARKET_PRODUCTS = [
     price: "34.9",
     soldText: "已抢17.5万+件",
     badge: "百亿补贴",
-    cover: "/images/pet-cards/dayi.png",
-    detailImages: ["/images/pet-cards/dayi.png", DEFAULT_COVER],
+    cover: "/pkgCards/images/pet-cards/dayi.png",
+    detailImages: ["/pkgCards/images/pet-cards/dayi.png", DEFAULT_COVER],
     description:
       "包含多款休闲零食，适合追剧和办公室补给。活动价期间库存有限，先到先得。",
   },
@@ -22,8 +22,8 @@ const MARKET_PRODUCTS = [
     price: "79",
     soldText: "本店已拼6226件",
     badge: "旗舰店",
-    cover: "/images/pet-cards/ranyiyu.png",
-    detailImages: ["/images/pet-cards/ranyiyu.png", DEFAULT_COVER],
+    cover: "/pkgCards/images/pet-cards/ranyiyu.png",
+    detailImages: ["/pkgCards/images/pet-cards/ranyiyu.png", DEFAULT_COVER],
     description:
       "慢回弹材质，贴合颈部曲线。适合午休、居家、差旅使用，缓解久坐疲劳。",
   },
@@ -34,8 +34,8 @@ const MARKET_PRODUCTS = [
     price: "30.9",
     soldText: "已抢131件",
     badge: "5.1大促",
-    cover: "/images/pet-cards/xiangliu.png",
-    detailImages: ["/images/pet-cards/xiangliu.png", DEFAULT_COVER],
+    cover: "/pkgCards/images/pet-cards/xiangliu.png",
+    detailImages: ["/pkgCards/images/pet-cards/xiangliu.png", DEFAULT_COVER],
     description:
       "精选当季红果，果肉紧实，酸甜平衡。冷链配送，坏果包赔。",
   },

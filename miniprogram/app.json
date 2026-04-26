@@ -2,23 +2,45 @@
   "pages": [
     "pages/interactive/interactive",
     "pages/cards/cards",
-    "pages/petCardCollection/petCardCollection",
-    "pages/highlightPlayer/highlightPlayer",
     "pages/marketDetail/marketDetail",
     "pages/market/market",
     "pages/map/map",
-    "pages/mapPlace/mapPlace",
-    "pages/dailyComic/dailyComic",
-    "pages/dailyComicDetail/dailyComicDetail",
     "pages/petCards/petCards",
     "pages/dailyCheckin/dailyCheckin",
     "pages/checkin/checkin",
-    "pages/highlight/highlight",
     "pages/gallery/gallery",
     "pages/beasts/beasts",
     "pages/shop/shop",
     "pages/chat/chat",
     "pages/shop/detail"
+  ],
+  "subpackages": [
+    {
+      "root": "pkgComic",
+      "pages": [
+        "pages/dailyComic/dailyComic",
+        "pages/dailyComicDetail/dailyComicDetail"
+      ]
+    },
+    {
+      "root": "pkgCards",
+      "pages": [
+        "pages/petCardCollection/petCardCollection"
+      ]
+    },
+    {
+      "root": "pkgHighlight",
+      "pages": [
+        "pages/highlight/highlight",
+        "pages/highlightPlayer/highlightPlayer"
+      ]
+    },
+    {
+      "root": "pkgMapPlace",
+      "pages": [
+        "pages/mapPlace/mapPlace"
+      ]
+    }
   ],
   "window": {
     "backgroundColor": "#f7f2e8",

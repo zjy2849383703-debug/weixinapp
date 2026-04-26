@@ -23,7 +23,7 @@ Page({
     const key = e && e.currentTarget ? e.currentTarget.dataset.key : "";
     if (!key) return;
     wx.navigateTo({
-      url: `/pages/mapPlace/mapPlace?key=${encodeURIComponent(key)}`,
+      url: `/pkgMapPlace/pages/mapPlace/mapPlace?key=${encodeURIComponent(key)}`,
     });
   },
 });
