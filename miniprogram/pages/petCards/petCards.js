@@ -6,22 +6,22 @@ const {
 const PETS = {
   green: {
     key: "green",
-    label: "绿蛋",
-    petName: "绿色神兽",
+    label: "相柳的蛋",
+    petName: "相柳",
     petImg: "/images/pet-hatch/pet-green.png",
     hatchVideo: PET_HATCH_VIDEOS.green,
   },
   yellow: {
     key: "yellow",
-    label: "黄蛋",
-    petName: "黄色神兽",
+    label: "冉遗鱼的蛋",
+    petName: "冉遗鱼",
     petImg: "/images/pet-hatch/pet-yellow.png",
     hatchVideo: PET_HATCH_VIDEOS.yellow,
   },
   blue: {
     key: "blue",
-    label: "蓝蛋",
-    petName: "蓝色神兽",
+    label: "大逸的蛋",
+    petName: "大逸",
     petImg: "/images/pet-hatch/pet-blue.png",
     hatchVideo: PET_HATCH_VIDEOS.blue,
   },
@@ -35,6 +35,13 @@ Page({
     currentPetName: "",
     currentPetImg: "",
     currentVideoSrc: "",
+  },
+
+  onShow() {
+    const tabBar = this.getTabBar && this.getTabBar();
+    if (tabBar && tabBar.setData) {
+      tabBar.setData({ hidden: false });
+    }
   },
 
   // Keep signed URLs valid and avoid malformed query strings.
