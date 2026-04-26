@@ -1,0 +1,35 @@
+<view class="detail-page" wx:if="{{product}}">
+  <swiper
+    class="detail-swiper"
+    indicator-dots="{{product.detailImages && product.detailImages.length > 1}}"
+    circular="{{product.detailImages && product.detailImages.length > 1}}"
+  >
+    <block wx:for="{{product.detailImages}}" wx:key="*this">
+      <swiper-item>
+        <image class="detail-swiper-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="card">
+    <view class="price-row">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{product.price}}</text>
+      <text class="sold">已售{{product.soldCount}}件</text>
+    </view>
+    <view class="name">{{product.name}}</view>
+    <view class="badge">{{product.badge}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">商品详情</view>
+    <view class="desc">{{product.description}}</view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn btn-ghost">客服</view>
+    <view class="btn btn-ghost">收藏</view>
+    <view class="btn btn-primary">立即购买</view>
+  </view>
+</view>
+
