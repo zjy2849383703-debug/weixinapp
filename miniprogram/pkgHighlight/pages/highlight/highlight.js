@@ -3,7 +3,7 @@ const { HIGHLIGHT_VIDEOS } = require("../../config/highlightVideos");
 Page({
   data: {
     videos: [],
-    defaultCover: "/images/ui/knowledge-bg.png",
+    defaultCover: "/images/ui/knowledge-bg.jpg",
   },
 
   onLoad() {

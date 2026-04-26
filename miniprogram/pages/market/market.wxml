@@ -3,7 +3,18 @@
   <view class="search-box">
     <view class="search-inner">
       <view class="search-icon"></view>
-      <view class="search-placeholder">点击搜索，认识山海世界</view>
+      <input
+        class="search-input"
+        type="text"
+        value="{{searchKeyword}}"
+        placeholder="输入关键词搜索商品"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="onClearSearch"
+        >清除</view
+      >
     </view>
   </view>
 

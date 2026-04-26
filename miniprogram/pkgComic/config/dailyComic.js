@@ -1,4 +1,4 @@
-const PLACEHOLDER = "/images/ui/knowledge-bg.png";
+const PLACEHOLDER = "/images/ui/knowledge-bg.jpg";
 
 const COMIC_STORIES = [
   {

@@ -2,6 +2,8 @@ const { getMarketProductsByCategory } = require("../../config/marketProducts");
 
 Page({
   data: {
+    searchKeyword: "",
+    allProducts: [],
     products: [],
     shortcuts: [
       { key: "dailyComic", text: "每日动漫" },
@@ -17,13 +19,59 @@ Page({
 
   refreshProducts() {
     const rawList = getMarketProductsByCategory("推荐");
-    const products = rawList.map((item) => ({
+    const allProducts = rawList.map((item) => ({
       ...item,
       soldCount: Math.floor(Math.random() * 100) + 1,
     }));
     this.setData({
-      products,
+      allProducts,
     });
+    this.applySearchFilter();
+  },
+
+  applySearchFilter() {
+    const keyword = (this.data.searchKeyword || "").trim().toLowerCase();
+    const source = this.data.allProducts || [];
+    if (!keyword) {
+      this.setData({ products: source });
+      return;
+    }
+    const products = source.filter((item) => {
+      const name = item && item.name ? String(item.name).toLowerCase() : "";
+      const description =
+        item && item.description ? String(item.description).toLowerCase() : "";
+      const price = item && item.price ? String(item.price).toLowerCase() : "";
+      return (
+        name.indexOf(keyword) >= 0 ||
+        description.indexOf(keyword) >= 0 ||
+        price.indexOf(keyword) >= 0
+      );
+    });
+    this.setData({ products });
+  },
+
+  onSearchInput(e) {
+    const value =
+      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
+    this.setData(
+      {
+        searchKeyword: value,
+      },
+      () => this.applySearchFilter()
+    );
+  },
+
+  onSearchConfirm() {
+    this.applySearchFilter();
+  },
+
+  onClearSearch() {
+    this.setData(
+      {
+        searchKeyword: "",
+      },
+      () => this.applySearchFilter()
+    );
   },
 
   onTapProduct(e) {

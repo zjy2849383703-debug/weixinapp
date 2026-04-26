@@ -1,6 +1,6 @@
 <view class="cards-page">
   <view class="cards-stage">
-    <image class="cards-bg" src="/images/ui/cards-home-bg.png" mode="aspectFill" />
+    <image class="cards-bg" src="/images/ui/cards-home-bg.jpg" mode="aspectFill" />
 
     <view class="hotspot daily-comic" bindtap="onTapDailyComic"></view>
     <view class="hotspot pet-cards" bindtap="onTapPetCards"></view>

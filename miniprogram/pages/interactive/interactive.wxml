@@ -2,7 +2,7 @@
   <view class="interactive-stage {{shakeScene ? 'scene-shake' : ''}}">
     <image
       class="screen-bg"
-      src="/images/ui/interactive-home-bg.png"
+      src="/images/ui/interactive-home-bg.jpg"
       mode="aspectFill"
     />
 

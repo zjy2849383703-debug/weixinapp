@@ -2,7 +2,7 @@
   <image
     class="garden-bg"
     wx:if="{{stage !== 'pet'}}"
-    src="/images/pet-hatch/garden-bg.png"
+    src="/images/pet-hatch/garden-bg.jpg"
     mode="aspectFill"
   />
 
@@ -35,7 +35,7 @@
   <view class="pet-stage pet-stage-full" wx:if="{{stage === 'pet'}}">
     <image
       class="pet-scene-bg"
-      src="{{currentPetImg || '/images/pet-hatch/garden-bg.png'}}"
+      src="{{currentPetImg || '/images/pet-hatch/garden-bg.jpg'}}"
       mode="aspectFill"
     />
     <view class="pet-scene-mask"></view>

@@ -4,7 +4,7 @@
   <image
     wx:if="{{useKnowledgeBg}}"
     class="chat-knowledge-bg"
-    src="/images/ui/knowledge-bg.png"
+    src="/images/ui/knowledge-bg.jpg"
     mode="aspectFill"
   />
   <view class="chat-meta" wx:if="{{beast}}">
