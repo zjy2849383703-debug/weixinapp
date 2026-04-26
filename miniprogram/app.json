@@ -2,6 +2,7 @@
   "pages": [
     "pages/interactive/interactive",
     "pages/cards/cards",
+    "pages/petCardCollection/petCardCollection",
     "pages/market/market",
     "pages/map/map",
     "pages/mapPlace/mapPlace",
@@ -31,7 +32,7 @@
     "borderStyle": "black",
     "list": [
       {
-        "pagePath": "pages/interactive/interactive",
+        "pagePath": "pages/petCards/petCards",
         "text": "宠物",
         "iconPath": "images/tab/pet.png",
         "selectedIconPath": "images/tab/pet-active.png"

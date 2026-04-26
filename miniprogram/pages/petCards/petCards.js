@@ -35,7 +35,6 @@ Page({
     currentPetName: "",
     currentPetImg: "",
     currentVideoSrc: "",
-    resolveErrorMsg: "",
   },
 
   // Keep signed URLs valid and avoid malformed query strings.
@@ -47,72 +46,6 @@ Page({
       return src;
     }
     return `${src}${src.indexOf("?") >= 0 ? "&" : "?"}t=${Date.now()}`;
-  },
-
-  async resolveVideoSrc(rawSrc) {
-    if (!rawSrc) return "";
-    if (/^cloud:\/\//.test(rawSrc)) {
-      if (!wx.cloud || !wx.cloud.getTempFileURL) {
-        this.setData({
-          resolveErrorMsg: "当前基础库不支持云能力",
-        });
-        return "";
-      }
-      try {
-        // Prefer cloud function so the temporary URL is generated
-        // with cloud-side authority.
-        const viaFunc = await wx.cloud.callFunction({
-          name: "getHatchVideoUrl",
-          data: { fileID: rawSrc },
-        });
-        const funcResult = viaFunc && viaFunc.result ? viaFunc.result : null;
-        if (funcResult && funcResult.ok && funcResult.tempFileURL) {
-          this.setData({
-            resolveErrorMsg: "",
-          });
-          return funcResult.tempFileURL;
-        }
-
-        // Fallback for local debugging before function deploy.
-        const res = await wx.cloud.getTempFileURL({
-          fileList: [rawSrc],
-        });
-        const fileItem =
-          res && res.fileList && res.fileList.length > 0 ? res.fileList[0] : null;
-        if (fileItem && fileItem.tempFileURL) {
-          this.setData({
-            resolveErrorMsg: "",
-          });
-          return fileItem.tempFileURL;
-        }
-
-        const detail =
-          (funcResult && funcResult.err) ||
-          (fileItem && (fileItem.errMsg || fileItem.code || fileItem.status)) ||
-          "未返回临时链接";
-        this.setData({
-          resolveErrorMsg: String(detail),
-        });
-        console.error("[petCards] resolve cloud video failed", {
-          rawSrc,
-          funcResult,
-          fileItem,
-          res,
-        });
-        return "";
-      } catch (err) {
-        this.setData({
-          resolveErrorMsg:
-            (err && (err.errMsg || err.message)) || "云函数取链接失败",
-        });
-        console.error("[petCards] resolveVideoSrc exception", { rawSrc, err });
-        return "";
-      }
-    }
-    this.setData({
-      resolveErrorMsg: "",
-    });
-    return rawSrc;
   },
 
   async onTapEgg(e) {
@@ -135,19 +68,16 @@ Page({
       title: "孵化中...",
       mask: true,
     });
-    const resolvedSrc = await this.resolveVideoSrc(picked.hatchVideo);
+    const resolvedSrc = picked.hatchVideo;
     wx.hideLoading();
     if (!resolvedSrc) {
       wx.showToast({
-        title: this.data.resolveErrorMsg
-          ? "取视频链接失败"
-          : "孵化视频地址无效",
+        title: "孵化视频地址无效",
         icon: "none",
       });
-      console.error("[petCards] resolveVideoSrc returned empty", {
+      console.error("[petCards] invalid hatch video src", {
         eggKey,
         hatchVideo: picked.hatchVideo,
-        resolveErrorMsg: this.data.resolveErrorMsg,
       });
       return;
     }
