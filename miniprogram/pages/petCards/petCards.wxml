@@ -1,0 +1,73 @@
+<view class="pet-page">
+  <image
+    class="garden-bg"
+    wx:if="{{stage !== 'pet'}}"
+    src="/images/pet-hatch/garden-bg.png"
+    mode="aspectFill"
+  />
+
+  <view class="garden-stage" wx:if="{{stage === 'garden'}}">
+    <view class="egg-row">
+      <view
+        wx:for="{{eggs}}"
+        wx:key="key"
+        class="egg-item egg-{{item.key}}"
+      >
+        <view class="egg-hit-area" data-key="{{item.key}}" bindtap="onTapEgg"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hatching-stage" wx:if="{{stage === 'hatching'}}">
+    <video
+      class="hatch-video"
+      src="{{currentVideoSrc}}"
+      autoplay
+      object-fit="cover"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+      controls="{{false}}"
+      bindended="onHatchVideoEnd"
+      binderror="onHatchVideoError"
+    />
+  </view>
+
+  <view class="pet-stage pet-stage-full" wx:if="{{stage === 'pet'}}">
+    <image
+      class="pet-bg"
+      src="/images/pet-hatch/garden-bg.png"
+      mode="aspectFill"
+    />
+    <view class="pet-ground-mask"></view>
+    <view class="pet-topbar">
+      <view class="pet-back" bindtap="onBackToGarden">返回</view>
+      <view class="pet-title">
+        <view class="pet-title-name">{{currentPetName}}</view>
+        <view class="pet-title-sub">孵化完成</view>
+      </view>
+      <view class="pet-top-right"></view>
+    </view>
+
+    <view class="pet-main">
+      <image class="pet-character" src="{{currentPetImg}}" mode="aspectFit" />
+    </view>
+
+    <view class="pet-bottom-bar">
+      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="interact">
+        互动
+      </view>
+      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="assist">
+        助眠
+      </view>
+      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="chat">
+        聊天
+      </view>
+      <view class="pet-bottom-btn pet-bottom-btn-ghost" bindtap="onBackToGarden">
+        返回
+      </view>
+      <view class="pet-bottom-btn pet-bottom-btn-primary" bindtap="onPetAction" data-action="confirm">
+        确定
+      </view>
+    </view>
+  </view>
+</view>

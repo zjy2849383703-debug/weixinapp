@@ -120,4 +120,20 @@ Page({
       currentVideoSrc: "",
     });
   },
+
+  onPetAction(e) {
+    const action =
+      e && e.currentTarget && e.currentTarget.dataset
+        ? e.currentTarget.dataset.action
+        : "";
+    if (!action) return;
+    wx.showToast({
+      title: "功能开发中",
+      icon: "none",
+    });
+    console.log("[petCards] pet action", {
+      action,
+      eggKey: this.data.currentEggKey,
+    });
+  },
 });
