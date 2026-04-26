@@ -4,6 +4,7 @@
     "pages/cards/cards",
     "pages/petCardCollection/petCardCollection",
     "pages/highlightPlayer/highlightPlayer",
+    "pages/marketDetail/marketDetail",
     "pages/market/market",
     "pages/map/map",
     "pages/mapPlace/mapPlace",
