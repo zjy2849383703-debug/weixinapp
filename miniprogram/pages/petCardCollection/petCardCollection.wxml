@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="header">
+    <view class="title">萌宠卡片收集</view>
+    <view class="progress">已收集 {{collectedCount}} / {{cards.length}}</view>
+  </view>
+
+  <view class="grid">
+    <view
+      class="card {{item.collected ? '' : 'locked'}}"
+      wx:for="{{cards}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onTapCard"
+    >
+      <image
+        class="card-img"
+        src="{{item.img}}"
+        mode="aspectFill"
+        lazy-load
+      />
+      <view class="card-mask" wx:if="{{!item.collected}}">
+        <view class="lock-text">未获得</view>
+      </view>
+      <view class="card-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showSheet}}" class="sheet-mask" catchtap="onCloseSheet">
+    <view class="sheet" catchtap="onSheetTap">
+      <view class="sheet-title">{{activeCard.name}}</view>
+      <image class="sheet-img" src="{{activeCard.img}}" mode="widthFix" />
+      <view class="sheet-actions">
+        <button class="btn secondary" bindtap="onPreviewActive">预览大图</button>
+        <button class="btn primary" bindtap="onToggleCollected">
+          {{activeCard.collected ? '标记未获得' : '标记已获得'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
