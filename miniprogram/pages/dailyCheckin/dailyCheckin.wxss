@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff6e8 0%, #f4f5eb 40%, #f4f5eb 100%);
+  padding: 24rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.header {
+  padding: 6rpx 4rpx 12rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 900;
+  color: #2f2b27;
+}
+
+.sub {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #6a645b;
+}
+
+.card {
+  margin-top: 16rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2rpx solid #ece8dc;
+  border-radius: 22rpx;
+  padding: 20rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 4rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #6a645b;
+}
+
+.value {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #2f2b27;
+}
+
+.btn {
+  margin-top: 18rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #ffb95c 0%, #f08a26 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.btn[disabled] {
+  background: #d8d3c8;
+  color: #7d786f;
+}
+
+.streak {
+  margin-top: 18rpx;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2rpx solid #ece8dc;
+  border-radius: 22rpx;
+  padding: 18rpx;
+}
+
+.streak-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #2f2b27;
+}
+
+.dots {
+  margin-top: 14rpx;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10rpx;
+}
+
+.dot {
+  height: 78rpx;
+  border-radius: 18rpx;
+  border: 2rpx solid rgba(61, 57, 51, 0.12);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot.on {
+  border-color: rgba(240, 138, 38, 0.35);
+  background: rgba(255, 185, 92, 0.28);
+}
+
+.dot-text {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #2f2b27;
+}
+
