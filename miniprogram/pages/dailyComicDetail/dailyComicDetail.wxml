@@ -1,0 +1,16 @@
+<view class="detail-page">
+  <scroll-view class="story-scroll" scroll-y>
+    <view class="story-title">{{title}}</view>
+    <view class="panel-list">
+      <image
+        wx:for="{{panels}}"
+        wx:key="index"
+        class="panel-img"
+        src="{{item}}"
+        mode="widthFix"
+        lazy-load
+        show-menu-by-longpress
+      />
+    </view>
+  </scroll-view>
+</view>
