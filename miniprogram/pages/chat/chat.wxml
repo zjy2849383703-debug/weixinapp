@@ -1,8 +1,15 @@
 <view
-  class="chat-page {{useKnowledgeBg ? 'chat-page--knowledge' : 'page-gradient'}}"
+  class="chat-page {{pageTheme === 'knowledge' ? 'chat-page--knowledge' : ''}} {{pageTheme === 'pet' ? 'chat-page--pet' : ''}} {{pageTheme === 'default' ? 'page-gradient' : ''}}"
 >
   <image
-    wx:if="{{useKnowledgeBg}}"
+    wx:if="{{pageTheme === 'pet' && petChatBg}}"
+    class="chat-pet-bg"
+    src="{{petChatBg}}"
+    mode="aspectFill"
+  />
+  <view wx:if="{{pageTheme === 'pet'}}" class="chat-pet-scrim" aria-hidden="true"></view>
+  <image
+    wx:if="{{pageTheme === 'knowledge'}}"
     class="chat-knowledge-bg"
     src="/images/ui/knowledge-bg.jpg"
     mode="aspectFill"

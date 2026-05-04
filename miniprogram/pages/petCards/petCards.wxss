@@ -84,7 +84,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 34rpx;
+  /* custom 导航：safe-area 在部分带灵动岛机型上仍偏少，额外留足避免中间标题被挡 */
+  padding-top: calc(108rpx + env(safe-area-inset-top));
   padding-bottom: 14rpx;
   position: relative;
   z-index: 2;
@@ -116,12 +117,6 @@
   border: 2rpx solid rgba(61, 57, 51, 0.14);
 }
 
-.pet-title-sub {
-  margin-top: 10rpx;
-  font-size: 24rpx;
-  color: rgba(47, 43, 39, 0.8);
-}
-
 .pet-top-right {
   width: 92rpx;
 }
@@ -143,7 +138,7 @@
   background: rgba(255, 255, 255, 0.82);
   border: 2rpx solid rgba(61, 57, 51, 0.12);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12rpx;
   align-items: center;
 }
@@ -157,17 +152,5 @@
   color: #2f2b27;
   background: #f1ead8;
   border: 2rpx solid rgba(61, 57, 51, 0.1);
-}
-
-.pet-bottom-btn-ghost {
-  background: #e7f3ff;
-  border-color: rgba(55, 86, 106, 0.18);
-  color: #37566a;
-}
-
-.pet-bottom-btn-primary {
-  background: #3d3933;
-  border-color: rgba(61, 57, 51, 0.22);
-  color: #fff;
 }
 

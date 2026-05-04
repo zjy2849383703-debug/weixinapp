@@ -1,5 +1,5 @@
 /**
- * 商品列表 — 开发者维护封面、详情图与文案；图片规则同 gallery.js
+ * 商品列表 — 开发者维护封面、详情图与文案
  *
  * @typedef {{ id: string, name: string, price: string, cover: string, summary: string, detailImages: string[], detailParagraphs: string[] }} ProductItem
  */

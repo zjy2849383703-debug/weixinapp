@@ -1,4 +1,5 @@
 const { getBeastById } = require("../../config/beasts");
+const { getPetChatBackground } = require("../../config/petChatBackgrounds");
 const { loadSave, updateBeast, setActiveBeastId } = require("../../services/storageService");
 const { sendChat } = require("../../services/chatService");
 
@@ -26,7 +27,9 @@ Page({
     sending: false,
     scrollInto: "",
     metaLine: "",
-    useKnowledgeBg: false,
+    /** default | knowledge | pet */
+    pageTheme: "default",
+    petChatBg: "",
   },
 
   onLoad(options) {
@@ -41,13 +44,42 @@ Page({
     this.beastId = beastId;
     setActiveBeastId(beastId);
     wx.setNavigationBarTitle({ title: beast.displayName });
+
+    const petBg = getPetChatBackground(beastId);
+    let pageTheme = "default";
+    if (beastId === "shanhaidianjisi") {
+      pageTheme = "knowledge";
+    } else if (petBg) {
+      pageTheme = "pet";
+    }
+
+    if (pageTheme === "pet" || pageTheme === "knowledge") {
+      wx.setNavigationBarColor({
+        frontColor: "#ffffff",
+        backgroundColor: "#2b2b2b",
+      });
+    } else {
+      wx.setNavigationBarColor({
+        frontColor: "#000000",
+        backgroundColor: "#ebe4d4",
+      });
+    }
+
     this.setData({
       beastId,
       beast,
       metaLine: beast.subtitle || "",
-      useKnowledgeBg: beastId === "shanhaidianjisi",
+      pageTheme,
+      petChatBg: petBg || "",
     });
     this.reloadFromStorage();
+  },
+
+  onUnload() {
+    wx.setNavigationBarColor({
+      frontColor: "#000000",
+      backgroundColor: "#ebe4d4",
+    });
   },
 
   onShow() {

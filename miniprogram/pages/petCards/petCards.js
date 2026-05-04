@@ -134,6 +134,30 @@ Page({
         ? e.currentTarget.dataset.action
         : "";
     if (!action) return;
+
+    if (action === "assist") {
+      const eggKey = this.data.currentEggKey;
+      if (!eggKey) return;
+      wx.navigateTo({
+        url: `/pages/petSleepAid/petSleepAid?eggKey=${encodeURIComponent(eggKey)}`,
+      });
+      return;
+    }
+
+    if (action === "chat") {
+      const EGG_TO_BEAST = {
+        green: "xiangliu",
+        yellow: "ranyiyu",
+        blue: "taotie",
+      };
+      const beastId = EGG_TO_BEAST[this.data.currentEggKey];
+      if (!beastId) return;
+      wx.navigateTo({
+        url: `/pages/chat/chat?beastId=${encodeURIComponent(beastId)}`,
+      });
+      return;
+    }
+
     wx.showToast({
       title: "功能开发中",
       icon: "none",

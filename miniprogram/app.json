@@ -1,11 +1,12 @@
 {
   "pages": [
+    "pages/petCards/petCards",
     "pages/interactive/interactive",
     "pages/cards/cards",
     "pages/marketDetail/marketDetail",
     "pages/market/market",
     "pages/map/map",
-    "pages/petCards/petCards",
+    "pages/petSleepAid/petSleepAid",
     "pages/dailyCheckin/dailyCheckin",
     "pages/checkin/checkin",
     "pages/gallery/gallery",

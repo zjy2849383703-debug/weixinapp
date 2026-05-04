@@ -43,7 +43,6 @@
       <view class="pet-back" bindtap="onBackToGarden">返回</view>
       <view class="pet-title">
         <view class="pet-title-name">{{currentPetName}}</view>
-        <view class="pet-title-sub">孵化完成</view>
       </view>
       <view class="pet-top-right"></view>
     </view>
@@ -59,12 +58,6 @@
       </view>
       <view class="pet-bottom-btn" bindtap="onPetAction" data-action="chat">
         聊天
-      </view>
-      <view class="pet-bottom-btn pet-bottom-btn-ghost" bindtap="onBackToGarden">
-        返回
-      </view>
-      <view class="pet-bottom-btn pet-bottom-btn-primary" bindtap="onPetAction" data-action="confirm">
-        确定
       </view>
     </view>
   </view>

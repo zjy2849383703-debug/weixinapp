@@ -9,6 +9,32 @@
   padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
 }
 
+.chat-pet-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chat-pet-scrim {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+}
+
 .chat-knowledge-bg {
   position: fixed;
   left: 0;
@@ -22,6 +48,10 @@
 .chat-page--knowledge {
   /* 避免使用 wxss background 引用本地图片（开发者工具会拦截） */
   background: #0f0f0f;
+}
+
+.chat-page--pet {
+  background: #3a3428;
 }
 
 .chat-page--knowledge .chat-meta__line {
@@ -116,6 +146,33 @@
   background: rgba(20, 20, 20, 0.65);
   border-top-color: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(10rpx);
+}
+
+.chat-page--pet .chat-meta__line {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.45);
+}
+
+.chat-page--pet .chat-beast-avatar {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.25);
+}
+
+.chat-page--pet .chat-footer {
+  background: rgba(32, 28, 24, 0.72);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12rpx);
+}
+
+.chat-page--pet .chat-footer__input {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(80, 70, 60, 0.2);
+  color: #2b2b2b;
+}
+
+.chat-page--pet .chat-footer__btn {
+  background: linear-gradient(135deg, #5a4a3a, #3d3528);
+  color: #fff8f0;
 }
 
 .chat-page--knowledge .chat-footer__input {

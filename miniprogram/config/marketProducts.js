@@ -8,7 +8,7 @@ const MARKET_PRODUCTS = [
     id: "mk-001",
     name: "山海经冉遗鱼御梦系列",
     category: "推荐",
-    price: "177",
+    price: "328",
     cover: "/images/market-products/mk-001.jpg",
     // 无详情图：用封面作为轮播图
     detailImages: ["/images/market-products/mk-001.jpg"],
@@ -29,7 +29,7 @@ const MARKET_PRODUCTS = [
     id: "mk-003",
     name: "山海经冉遗鱼NFC系列",
     category: "推荐",
-    price: "298",
+    price: "450",
     cover: "/images/market-products/mk-003.jpg",
     detailImages: ["/images/market-products/mk-003.jpg"],
     description:
@@ -49,7 +49,7 @@ const MARKET_PRODUCTS = [
     id: "mk-005",
     name: "山海经相柳自由的勇气玩偶",
     category: "推荐",
-    price: "129",
+    price: "188",
     cover: "/images/market-products/mk-005.jpg",
     detailImages: ["/images/market-products/mk-005.jpg"],
     description:
