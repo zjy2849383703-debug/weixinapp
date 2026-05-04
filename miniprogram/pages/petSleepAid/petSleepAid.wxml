@@ -1,0 +1,62 @@
+<view class="sleep-page">
+  <view class="sleep-nav" style="padding-top: {{navPaddingTop}}px;">
+    <view class="sleep-back" bindtap="onBack">返回</view>
+    <view class="sleep-nav-title">助眠</view>
+    <view class="sleep-nav-right"></view>
+  </view>
+
+  <view class="sleep-body">
+    <view class="vinyl-stage">
+      <view class="tonearm {{isPlaying ? 'tonearm-on' : ''}}" aria-hidden="true">
+        <view class="tonearm-pivot"></view>
+        <view class="tonearm-shaft"></view>
+      </view>
+
+      <view class="vinyl-disc">
+        <view class="vinyl-grooves" aria-hidden="true"></view>
+        <view class="vinyl-center-hole" aria-hidden="true"></view>
+        <view class="vinyl-art-rotor {{isPlaying ? 'is-playing' : ''}}">
+          <image class="vinyl-art-img" src="{{coverImage}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+
+    <view class="track-block">
+      <view class="track-title">{{trackTitle}}</view>
+      <view class="track-sub">{{trackSubtitle}}</view>
+    </view>
+
+    <view class="progress-block">
+      <view class="progress-row">
+        <text class="time-text">{{currentTimeText}}</text>
+        <text class="hq-tag">高清臻音</text>
+        <text class="time-text time-end">{{durationText}}</text>
+      </view>
+      <slider
+        class="sleep-slider"
+        value="{{progress}}"
+        max="100"
+        step="0.2"
+        disabled="{{!hasAudio}}"
+        activeColor="#ffffff"
+        backgroundColor="rgba(255,255,255,0.22)"
+        block-color="#ffffff"
+        block-size="14"
+        bindchanging="onSliderChanging"
+        bindchange="onSliderChange"
+      />
+    </view>
+
+    <view class="ctrl-row">
+      <view class="ctrl-btn" bindtap="onPrev" hover-class="ctrl-btn-hover">
+        <view class="icon-prev"></view>
+      </view>
+      <view class="ctrl-btn ctrl-main" bindtap="onTogglePlay" hover-class="ctrl-btn-hover">
+        <view class="{{isPlaying ? 'icon-pause' : 'icon-play'}}"></view>
+      </view>
+      <view class="ctrl-btn" bindtap="onNext" hover-class="ctrl-btn-hover">
+        <view class="icon-next"></view>
+      </view>
+    </view>
+  </view>
+</view>
