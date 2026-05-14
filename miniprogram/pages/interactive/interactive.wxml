@@ -1,30 +1,9 @@
-<view class="game-page">
-  <image
-    class="full-bg"
-    src="/images/flymouse-game/bg.png"
-    mode="aspectFill"
-  />
-
-  <view wx:if="{{overlay === 'ready'}}" class="hud-full" catchtap="onOverlayTap">
-    <text class="hud-title">飞鼠闯关</text>
-    <text class="hud-line">点击开始游戏</text>
-    <text class="hud-sub">开始后任意点击屏幕即可让飞鼠向上飞</text>
-  </view>
-
-  <view wx:if="{{overlay === 'over'}}" class="hud-full" catchtap="onOverlayTap">
-    <text class="hud-title">本轮结束</text>
-    <text class="hud-score">穿过障碍：{{lastScore}} 个</text>
-    <text class="hud-line">点击再来一局</text>
-  </view>
-
-  <!-- 全屏 canvas + 全屏透明 cover-view 盖在上面，实现「点任意处起跳」（仅游戏中挂载 canvas） -->
-  <view wx:if="{{overlay === 'none'}}" class="play-full">
-    <canvas
-      type="2d"
-      id="gameCanvas"
-      class="cv-full"
-      bindtouchstart="onAnyTouch"
-    ></canvas>
-    <cover-view class="touch-full" catchtouchstart="onAnyTouch"></cover-view>
-  </view>
+<!-- 单 canvas：菜单/游戏中/结束态全在画布上绘制；点按 = 开始或跳跃 -->
+<view class="page-root">
+  <canvas
+    type="2d"
+    id="gameCanvas"
+    class="game-canvas"
+    bindtouchstart="onTap"
+  ></canvas>
 </view>
