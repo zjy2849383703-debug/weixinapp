@@ -1,3 +1,6 @@
 {
-  "navigationStyle": "custom"
+  "navigationBarTitleText": "飞鼠闯关",
+  "navigationBarBackgroundColor": "#7ec8e3",
+  "navigationBarTextStyle": "black",
+  "disableScroll": true
 }

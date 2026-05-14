@@ -158,6 +158,13 @@ Page({
       return;
     }
 
+    if (action === "interact") {
+      wx.navigateTo({
+        url: "/pages/interactive/interactive",
+      });
+      return;
+    }
+
     wx.showToast({
       title: "功能开发中",
       icon: "none",

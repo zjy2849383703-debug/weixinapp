@@ -33,7 +33,7 @@ Page({
   },
 
   onLoad(options) {
-    const raw = (options && options.beastId) || "feifei";
+    const raw = (options && options.beastId) || "taotie";
     const beastId = decodeURIComponent(raw);
     const beast = getBeastById(beastId);
     if (!beast) {

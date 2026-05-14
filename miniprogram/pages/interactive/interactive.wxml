@@ -1,24 +1,30 @@
-<view class="interactive-page">
-  <view class="interactive-stage {{shakeScene ? 'scene-shake' : ''}}">
-    <image
-      class="screen-bg"
-      src="/images/ui/interactive-home-bg.jpg"
-      mode="aspectFill"
-    />
+<view class="game-page">
+  <image
+    class="full-bg"
+    src="/images/flymouse-game/bg.png"
+    mode="aspectFill"
+  />
 
-    <view class="character-hotspot" bindtap="onTapCharacter"></view>
-
-    <button class="chat-btn" bindtap="onTapChat">交流</button>
+  <view wx:if="{{overlay === 'ready'}}" class="hud-full" catchtap="onOverlayTap">
+    <text class="hud-title">飞鼠闯关</text>
+    <text class="hud-line">点击开始游戏</text>
+    <text class="hud-sub">开始后任意点击屏幕即可让飞鼠向上飞</text>
   </view>
 
-  <view wx:if="{{showDialog}}" class="dialog-mask" catchtap="onCloseDialog">
-    <view class="dialog-panel" catchtap="onPanelTap">
-      <view class="dialog-name">{{currentRoleName}}</view>
-      <view class="dialog-text">{{dialogText}}</view>
-      <view class="dialog-actions">
-        <button class="dialog-switch" bindtap="onSwitchRole">切换角色</button>
-        <button class="dialog-close" bindtap="onCloseDialog">知道啦</button>
-      </view>
-    </view>
+  <view wx:if="{{overlay === 'over'}}" class="hud-full" catchtap="onOverlayTap">
+    <text class="hud-title">本轮结束</text>
+    <text class="hud-score">穿过障碍：{{lastScore}} 个</text>
+    <text class="hud-line">点击再来一局</text>
+  </view>
+
+  <!-- 全屏 canvas + 全屏透明 cover-view 盖在上面，实现「点任意处起跳」（仅游戏中挂载 canvas） -->
+  <view wx:if="{{overlay === 'none'}}" class="play-full">
+    <canvas
+      type="2d"
+      id="gameCanvas"
+      class="cv-full"
+      bindtouchstart="onAnyTouch"
+    ></canvas>
+    <cover-view class="touch-full" catchtouchstart="onAnyTouch"></cover-view>
   </view>
 </view>

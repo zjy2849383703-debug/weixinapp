@@ -1,25 +1,11 @@
 /** 展示用元数据（与云函数 beastId 一致） */
 const BEAST_LIST = [
   {
-    id: "feifei",
-    displayName: "朏朏",
-    subtitle: "养之可以已忧",
-    themeTint: "#3d6b5f",
-    glyph: "朏",
-  },
-  {
     id: "taotie",
     displayName: "大逸",
     subtitle: "饕餮化形 · 贪味亦贪人间烟火",
     themeTint: "#c45c48",
     glyph: "饕",
-  },
-  {
-    id: "dijiang",
-    displayName: "帝江",
-    subtitle: "混沌无面 · 好歌舞",
-    themeTint: "#6b4f8f",
-    glyph: "浑",
   },
   {
     id: "ranyiyu",
