@@ -50,14 +50,14 @@
     <view class="pet-main"></view>
 
     <view class="pet-bottom-bar">
-      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="interact">
-        互动
-      </view>
-      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="assist">
-        助眠
-      </view>
-      <view class="pet-bottom-btn" bindtap="onPetAction" data-action="chat">
-        聊天
+      <view
+        wx:for="{{petActions}}"
+        wx:key="action"
+        class="pet-bottom-btn"
+        bindtap="onPetAction"
+        data-action="{{item.action}}"
+      >
+        {{item.label}}
       </view>
     </view>
   </view>

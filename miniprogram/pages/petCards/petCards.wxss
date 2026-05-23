@@ -88,7 +88,7 @@
   padding-top: calc(108rpx + env(safe-area-inset-top));
   padding-bottom: 14rpx;
   position: relative;
-  z-index: 2;
+  z-index: 1000;
 }
 
 .pet-back {
@@ -124,21 +124,23 @@
 .pet-main {
   flex: 1;
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  /* 避免 flex 占位层挡住底部 fixed 按钮的触摸 */
+  pointer-events: none;
 }
 
 .pet-bottom-bar {
   position: fixed;
   left: 24rpx;
   right: 24rpx;
-  bottom: calc(122rpx + env(safe-area-inset-bottom) + 16rpx);
-  z-index: 2;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 1000;
   padding: 14rpx 14rpx 18rpx;
   border-radius: 999rpx;
   background: rgba(255, 255, 255, 0.82);
   border: 2rpx solid rgba(61, 57, 51, 0.12);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12rpx;
   align-items: center;
 }

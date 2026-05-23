@@ -1,21 +1,39 @@
 {
   "pages": [
     "pages/petCards/petCards",
-    "pages/interactive/interactive",
+    "pages/petQr/petQr",
     "pages/cards/cards",
-    "pages/marketDetail/marketDetail",
     "pages/market/market",
     "pages/map/map",
-    "pages/petSleepAid/petSleepAid",
     "pages/dailyCheckin/dailyCheckin",
     "pages/checkin/checkin",
     "pages/gallery/gallery",
     "pages/beasts/beasts",
     "pages/shop/shop",
-    "pages/chat/chat",
     "pages/shop/detail"
   ],
   "subpackages": [
+    {
+      "root": "pkgMarket",
+      "pages": [
+        "pages/market/market",
+        "pages/marketDetail/marketDetail"
+      ]
+    },
+    {
+      "root": "pkgGame",
+      "pages": [
+        "pages/interactive/interactive",
+        "pages/xiangliuShooter/xiangliuShooter"
+      ]
+    },
+    {
+      "root": "pkgPet",
+      "pages": [
+        "pages/chat/chat",
+        "pages/petSleepAid/petSleepAid"
+      ]
+    },
     {
       "root": "pkgComic",
       "pages": [
