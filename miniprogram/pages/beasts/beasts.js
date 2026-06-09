@@ -23,7 +23,7 @@ Page({
     if (!id) return;
     setActiveBeastId(id);
     wx.navigateTo({
-      url: "/pages/chat/chat?beastId=" + encodeURIComponent(id),
+      url: "/pkgPet/pages/chat/chat?beastId=" + encodeURIComponent(id),
     });
   },
 });

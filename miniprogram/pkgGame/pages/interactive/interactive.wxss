@@ -1,0 +1,30 @@
+page {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* 不用天蓝色，避免画布未铺满时误以为「贴图背后垫了蓝底」 */
+  background-color: #0f1214;
+}
+
+.page-root {
+  width: 100%;
+  height: 100%;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bird-chroma-canvas {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -2000px;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -53,7 +53,6 @@ function sendChat(beastId, messages) {
       reject(err);
     };
 
-    // 兜底超时：避免极端情况下 callFunction 既不 success 也不 fail，导致“思考后不回复”
     const timer = setTimeout(() => {
       doneReject(new Error(formatChatError("timeout")));
     }, 65000);
@@ -64,7 +63,6 @@ function sendChat(beastId, messages) {
         beastId,
         messages: messages.slice(-20),
       },
-      /* 小程序 callFunction 与云端执行均以 60s 为常用上限，与云函数 config 保持一致 */
       timeout: 60000,
       success: (res) => {
         clearTimeout(timer);
@@ -86,11 +84,14 @@ function sendChat(beastId, messages) {
         doneReject(new Error(formatChatError(raw)));
       },
       complete: (res) => {
-        // 极端情况下 success/fail 不触发，这里兜底保证 loading 不会无限转
         clearTimeout(timer);
         if (settled) return;
         console.error("deepseekChat callFunction complete without settle", res);
-        doneReject(new Error("云函数无响应，请检查是否已上传部署 deepseekChat、以及云环境是否正确"));
+        doneReject(
+          new Error(
+            "云函数无响应，请检查是否已上传部署 deepseekChat、以及云环境是否正确"
+          )
+        );
       },
     });
   });

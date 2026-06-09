@@ -1,4 +1,4 @@
-const { getMarketProductById } = require("../../config/marketProducts");
+const { getMarketProductById } = require("../../../config/marketProducts");
 
 Page({
   data: {

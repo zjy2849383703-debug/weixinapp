@@ -146,7 +146,7 @@ Page({
   onTogglePlay() {
     if (!this.data.hasAudio || !this._audio) {
       wx.showToast({
-        title: "请先在 config/petSleepAid.js 中配置音频",
+        title: "请先在 pkgPet/config/petSleepAid.js 中配置音频",
         icon: "none",
       });
       return;

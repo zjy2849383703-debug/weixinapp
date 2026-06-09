@@ -1,7 +1,8 @@
-const { getBeastById } = require("../../config/beasts");
+const { getBeastById } = require("../../../config/beasts");
 const { getPetChatBackground } = require("../../config/petChatBackgrounds");
-const { loadSave, updateBeast, setActiveBeastId } = require("../../services/storageService");
+const { loadSave, updateBeast, setActiveBeastId } = require("../../../services/storageService");
 const { sendChat } = require("../../services/chatService");
+const { matchPetChatFaq } = require("../../services/petChatFaqMatch");
 
 function genId() {
   return "m_" + Date.now() + "_" + Math.random().toString(16).slice(2, 10);
@@ -146,7 +147,15 @@ Page({
     }
 
     try {
-      const reply = await sendChat(beastId, apiMsgs);
+      // 优先匹配固定问答，命中则本地回复，不调用云函数
+      const faqReply = matchPetChatFaq(beastId, content);
+      let reply;
+      if (faqReply) {
+        await new Promise((r) => setTimeout(r, 350));
+        reply = faqReply;
+      } else {
+        reply = await sendChat(beastId, apiMsgs);
+      }
       const assistantMsg = {
         id: genId(),
         role: "assistant",

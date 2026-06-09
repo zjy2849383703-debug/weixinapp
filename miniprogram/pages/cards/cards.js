@@ -19,7 +19,7 @@ Page({
 
   onTapKnowledge() {
     wx.navigateTo({
-      url: "/pages/chat/chat?beastId=shanhaidianjisi"
+      url: "/pkgPet/pages/chat/chat?beastId=shanhaidianjisi"
     });
   }
 });

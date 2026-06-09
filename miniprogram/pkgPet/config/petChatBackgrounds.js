@@ -3,9 +3,9 @@
  * 图一·大逸 taotie / 图二·冉遗鱼 ranyiyu / 图三·相柳 xiangliu
  */
 const PET_CHAT_BG_BY_BEAST = {
-  taotie: "/images/pet-chat/bg-taotie.png",
-  ranyiyu: "/images/pet-chat/bg-ranyiyu.png",
-  xiangliu: "/images/pet-chat/bg-xiangliu.png",
+  taotie: "/pkgPet/images/pet-chat/bg-taotie.png",
+  ranyiyu: "/pkgPet/images/pet-chat/bg-ranyiyu.png",
+  xiangliu: "/pkgPet/images/pet-chat/bg-xiangliu.png",
 };
 
 function getPetChatBackground(beastId) {

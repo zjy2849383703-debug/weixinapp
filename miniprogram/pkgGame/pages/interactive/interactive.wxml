@@ -1,0 +1,10 @@
+<view class="page-root">
+  <canvas
+    type="2d"
+    id="gameCanvas"
+    class="game-canvas"
+    bindtouchstart="onTap"
+  />
+  <!-- 离屏失败时在此画布上做 getImageData 抠底，不参与布局 -->
+  <canvas type="2d" id="birdChromaCanvas" class="bird-chroma-canvas" />
+</view>

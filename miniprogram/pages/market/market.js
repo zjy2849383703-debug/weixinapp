@@ -84,7 +84,7 @@ Page({
     if (!id) return;
     const soldParam = Number.isFinite(sold) ? sold : 1;
     wx.navigateTo({
-      url: `/pages/marketDetail/marketDetail?id=${encodeURIComponent(
+      url: `/pkgMarket/pages/marketDetail/marketDetail?id=${encodeURIComponent(
         id
       )}&sold=${soldParam}`,
     });

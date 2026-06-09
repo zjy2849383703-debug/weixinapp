@@ -1,9 +1,0 @@
-<!-- 单 canvas：菜单/游戏中/结束态全在画布上绘制；点按 = 开始或跳跃 -->
-<view class="page-root">
-  <canvas
-    type="2d"
-    id="gameCanvas"
-    class="game-canvas"
-    bindtouchstart="onTap"
-  ></canvas>
-</view>
